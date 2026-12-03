@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model RuleNote {
+  id         Int      @id @default(autoincrement())
+  objectName String   @unique @map("object_name")
+  objectType String   @default("PROCEDURE") @map("object_type")
+  note       String
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@map("rule_notes")
+}
+
+model BusinessDictionary {
+  id            Int      @id @default(autoincrement())
+  internalTerm  String   @map("internal_term")
+  sapModule     String   @map("sap_module")
+  sapTableName  String   @map("sap_table_name")
+  departmentPic String   @map("department_pic")
+  notes         String?
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([internalTerm])
+  @@index([sapTableName])
+  @@map("business_dictionary")
+}
+
+model TroubleshootingPlaybook {
+  id            Int      @id @default(autoincrement())
+  userSymptom   String   @map("user_symptom")
+  rootCause     String   @map("root_cause")
+  resolutionSql String?  @map("resolution_sql")
+  tags          String
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([userSymptom])
+  @@map("troubleshooting_playbook")
+}
